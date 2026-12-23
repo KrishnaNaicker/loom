@@ -65,7 +65,7 @@ def run(task_dir, gate=True, max_steps=40, max_cost=0.50, max_gates=5):
     messages = [{"role": "user", "content": (task_dir / "instruction.md").read_text()}]
     steps = gates = tin = tout = 0
     spent, status, reason = 0.0, "fail", "max_steps"
-    while steps < max_steps:
+    while steps < max_steps:      #main loop
         steps += 1
         try:
             resp = client.messages.create(model=model, max_tokens=16000, system=SYSTEM,
